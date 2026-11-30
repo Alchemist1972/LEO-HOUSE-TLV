@@ -287,6 +287,8 @@ def check_persistence(state, cur):
                            for k, v in items.items()}
     base = state["baseline"].get("launch_items")
     for path, it in items.items():
+        if it["label"] == "com.macguard.monitor":  # השירות של MacGuard עצמו
+            continue
         prog, args = it["prog"], it["args"]
         reasons = []
         all_paths = [prog] + args
